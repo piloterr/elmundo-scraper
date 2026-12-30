@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="El Mundo Scraper API by Piloterr – scrape El Mundo data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=elmundo-scraper"><img src="images/banner.png" alt="El Mundo Scraper API by Piloterr – scrape El Mundo data as JSON" width="100%"></a>
 </p>
 
 # El Mundo Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr El Mundo Scraper API** lets you extract public data from El Mundo as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **El Mundo Article API** — Read one El Mundo story: headline, byline, timestamps, and paragraphs.
-- **El Mundo Search API** — List El Mundo stories from the front page, a section URL, or a keyword.
+- **El Mundo Article API** — Get the headline, authors, dates, section, image and body text of an El Mundo article from its URL, for press monitoring or analysis of Spanish news.
+- **El Mundo Search API** — List story titles and links from El Mundo's front page or a section page, or filter front-page headlines by keyword, to follow Spanish news.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [El Mundo Article API](#el-mundo-article-api) | `/v2/elmundo/article` | 100 | Read one El Mundo story |
-| [El Mundo Search API](#el-mundo-search-api) | `/v2/elmundo/search` | 100 | List El Mundo stories from the front page, a section URL, or a keyword. |
+| [El Mundo Article API](#el-mundo-article-api) | `/v2/elmundo/article` | 100 | Get the headline, authors, dates, section, image and body text of an El Mundo article from its URL, for press monitoring or analysis of Spanish news. |
+| [El Mundo Search API](#el-mundo-search-api) | `/v2/elmundo/search` | 100 | List story titles and links from El Mundo's front page or a section page, or filter front-page headlines by keyword, to follow Spanish news. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## El Mundo Article API
 
-Read one El Mundo story: headline, byline, timestamps, and paragraphs.
+Get the headline, authors, dates, section, image and body text of an El Mundo article from its URL, for press monitoring or analysis of Spanish news.
 
 `GET | POST https://api.piloterr.com/v2/elmundo/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one El Mundo story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | El Mundo article URL from search. |
+| `query` | string | ✅ | Full URL of a story on elmundo.es, such as a url value returned by El Mundo Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/elmundo/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html",
+        "query": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type ElMundoArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html",
+  "query": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/elmundo/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/elmundo/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html"}
+{"query": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html",
-  "title": "PP y Vox quieren cerrar su acuerdo programático antes del 23 de diciembre",
+  "url": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html",
+  "title": "Trump anuncia que el Ejército de Estados Unidos ha lanzado un \"ataque de precisión\" contra objetivos militares en Cuba",
   "authors": [
     "example"
   ],
-  "section": "España",
-  "image_url": "https://e01-phantom-elmundo.uecdn.es/087e73ce4f3c337d15b036ca03c316a6/resize/1200/f/webp/assets/multimedia/imagenes/2026/12/06/1796563792…",
+  "section": "Internacional",
+  "image_url": "https://e01-phantom-elmundo.uecdn.es/a33aee6185d6f6c62ca8db38c14df815/resize/1200/f/webp/assets/multimedia/imagenes/2026/12/28/1798463782…",
   "paragraphs": [
-    "Feijóo asegura que los equipos negociadores están comenzando ya a elaborar \"un texto\" con las medidas, pero sin repartir aún los sillones",
-    "Lo primero son las medidas y el reparto de tareas. Y reconfigurar la estructura de poder. Después de eso, vendrán los nombres y los sillo…"
+    "El presidente de EEUU dice haber eliminado el programa de drones y misiles del régimen y amenaza con un golpe \"mucho más potente\" si hay …",
+    "Donald Trump ya tiene abierto un nuevo frente bélico. El presidente de Estados Unidos ha confirmado a través de su red social, Truth Soci…"
   ],
-  "description": "Lo primero son las medidas y el reparto de tareas. Y reconfigurar la estructura de poder. Después de eso, vendrán los nombres y los sillo…",
-  "published_at": "2026-12-06T13:31:15Z"
+  "updated_at": "2026-12-28T13:27:19Z",
+  "description": "Donald Trump ya tiene abierto un nuevo frente bélico. El presidente de Estados Unidos ha confirmado a través de su red social, Truth Soci…",
+  "published_at": "2026-12-28T07:20:47Z"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the article. |
+| `title` | string | Headline of the article. |
+| `authors` | string[] | Names of the credited authors. |
+| `section` | string | Section of the newspaper, such as Internacional or Vivienda. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `updated_at` | string | Date and time of the last update, ISO 8601. |
+| `description` | string | Short summary published with the article, when there is one. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## El Mundo Search API
 
-List El Mundo stories from the front page, a section URL, or a keyword.
+List story titles and links from El Mundo's front page or a section page, or filter front-page headlines by keyword, to follow Spanish news.
 
 `GET | POST https://api.piloterr.com/v2/elmundo/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List El Mundo stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a El Mundo URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A section URL on elmundo.es, or a keyword looked up in front-page titles. Empty returns the front page. |
+| `page` | number | — | Page number starting at 1, with 20 results per page. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/elmundo/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.elmundo.es",
+        "query": "https://www.elmundo.es/economia.html",
     },
     timeout=120,
 )
@@ -194,7 +197,6 @@ type ElMundoSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -206,7 +208,7 @@ type ElMundoSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.elmundo.es",
+  "query": "https://www.elmundo.es/economia.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/elmundo/search?${params}`, {
@@ -227,7 +229,7 @@ POST https://api.piloterr.com/v2/elmundo/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.elmundo.es"}
+{"query": "https://www.elmundo.es/economia.html"}
 ```
 </details>
 
@@ -239,9 +241,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html",
-      "title": "PP y Vox quieren cerrar su acuerdo programático antes del próximo 23 de diciembre",
-      "image_url": "https://e01-phantom-elmundo.uecdn.es/087e73ce4f3c337d15b036ca03c316a6/resize/1200/f/webp/assets/multimedia/imagenes/2026/12/06/1796563792…"
+      "url": "https://www.elmundo.es/internacional/2026/12/28/6b3212b2d458235619ab2b7d-directo.html",
+      "title": "Última hora del ataque de EEUU a Cuba"
+    },
+    {
+      "url": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html",
+      "title": "EEUU lanza un \"ataque de precisión\" contra objetivos militares en Cuba"
     }
   ],
   "pagination": {
@@ -258,11 +263,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories of the page: url, title and, when the card has an image, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results in this response), total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — El Mundo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — El Mundo plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/elmundo/article` **100**, `/v2/elmundo/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/elmundo/article` **100**, `/v2/elmundo/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper) for plans.
 
 ### What data does the El Mundo API return?
 
-Each endpoint returns structured JSON: **El Mundo Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **El Mundo Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **El Mundo Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **El Mundo Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate El Mundo results?
 
@@ -355,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=elmundo-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=elmundo-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=elmundo-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>El Mundo is a trademark of its respective owner. This repository is not affiliated with or endorsed by El Mundo. Examples are released under the MIT license.</sub>

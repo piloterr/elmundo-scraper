@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html",
+  "query": "https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/elmundo/article?${params}`, {

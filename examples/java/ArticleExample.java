@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html");
+        String query = "query=" + enc("https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/elmundo/article?" + query))

@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.elmundo.es/espana/2026/12/06/6b1562b5fc6c8323778b4577.html");
+    "query=" + Uri.EscapeDataString("https://www.elmundo.es/internacional/2026/12/28/6b320dcee9cf4ae5278b457a.html");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/elmundo/article?" + query);
 var body = await response.Content.ReadAsStringAsync();
